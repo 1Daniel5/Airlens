@@ -1,0 +1,145 @@
+/* ========================================
+   index.css - Global Styles for the Entire App
+   ========================================
+   This file contains styles that apply to the WHOLE website.
+   Think of it as the "foundation" styles that everything else builds on.
+   CSS Variables (custom properties) let us define colors and fonts once,
+   then reuse them everywhere. If we want to change the accent color,
+   we only change it in ONE place!
+*/
+
+/* CSS Variables - like reusable constants for styling */
+:root {
+  /* Color palette - these are our brand colors */
+  --color-dark: #0d1310;
+  --color-light: #f4f4f4;
+  --color-accent: #c4a35a;
+  --color-text-dark: #1a1a1a;
+  --color-text-light: #ffffff;
+  --color-text-muted: #888888;
+
+  /* Font families - we import these from Google Fonts in index.html */
+  --font-heading: 'Manrope', sans-serif;
+  --font-italic: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Transition presets - for smooth animations */
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: all 0.2s ease-out;
+}
+
+/* Reset & Base Styles */
+/* The * selector means "apply to ALL elements" */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  /* Enable smooth scrolling when clicking anchor links */
+  scroll-behavior: smooth;
+}
+
+body {
+  /* Use our body font as default */
+  font-family: var(--font-body);
+  /* Dark background for the whole page */
+  background-color: var(--color-dark);
+  /* Light text on dark background */
+  color: var(--color-text-light);
+  /* Comfortable line height for reading */
+  line-height: 1.6;
+  /* Prevent horizontal scroll */
+  overflow-x: hidden;
+}
+
+/* Remove default link styling */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Remove default list bullets */
+ul {
+  list-style: none;
+}
+
+/* Make images responsive by default */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Container utility class - centers content and adds padding */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ========================================
+   Typography Utilities
+   ======================================== */
+.title-bold {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.title-italic {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ========================================
+   Scroll Reveal Animation
+   ========================================
+   These classes work with our IntersectionObserver
+   to make elements fade in when they scroll into view
+*/
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================
+   Keyframe Animations
+   ======================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+}
